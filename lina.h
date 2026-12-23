@@ -1,4 +1,4 @@
-//  lina.h - v0.16.0
+//  lina.h - v0.17.0
 //
 //  Public domain linear algebra header, wrapping sgorsten/linalg.h
 //  <http://unlicense.org/>
@@ -8,31 +8,10 @@
 #define LINA_LINA_H_
 
 /* -------------------------------------------------------------------------- */
-
-#if !defined(_MSC_VER)
-#define _MSC_VER 1901
-#define UNDEF_MSC_VER
-#endif
-
-#include "linalg.h" // v2.2
-
-#if defined(UNDEF_MSC_VER)
-#undef _MSC_VER
-#undef UNDEF_MSC_VER
-#endif
-
-#include <limits>
-
-#if defined(LINA_OSTREAM)
-#include <iostream>
-#endif
-
+/* User Options                                                               */
 /* -------------------------------------------------------------------------- */
 
-#define LINA_DEFINE_ALIASES_SLANG     1
-#define LINA_DEFINE_ALIASES_GLSL      1
-
-/* -------------------------------------------------------------------------- */
+// Namespace.
 
 #if defined(LINA_NO_NAMESPACE)
 
@@ -50,7 +29,17 @@
 
 #endif
 
-/* -------------------------------------------------------------------------- */
+// Aliases.
+
+#if !defined(LINA_DEFINE_ALIASES_SLANG)
+#define LINA_DEFINE_ALIASES_SLANG 1
+#endif
+
+#if !defined(LINA_DEFINE_ALIASES_GLSL)
+#define LINA_DEFINE_ALIASES_GLSL 1
+#endif
+
+// Floating point precision.
 
 #if defined(LINA_USE_DOUBLE_PRECISION)
 #define LINA_FP double
@@ -58,6 +47,33 @@
 #define LINA_FP float
 #endif
 
+/* -------------------------------------------------------------------------- */
+/* Standard includes                                                          */
+/* -------------------------------------------------------------------------- */
+
+#include <limits>
+
+#if defined(LINA_OSTREAM)
+#include <iostream>
+#endif
+
+/* -------------------------------------------------------------------------- */
+/* lina wrapper                                                               */
+/* -------------------------------------------------------------------------- */
+
+#if defined(__clang__) && !defined(_MSC_VER)
+  #define LINA_FAKE_MSC_VER 1
+  #define _MSC_VER 1901
+#endif
+
+#include "linalg.h" // v2.2
+
+#if defined(LINA_FAKE_MSC_VER)
+  #undef _MSC_VER
+  #undef LINA_FAKE_MSC_VER
+#endif
+
+/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 
 BEGIN_LINA_NAMESPACE
