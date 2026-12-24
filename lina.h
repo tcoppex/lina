@@ -1,4 +1,4 @@
-//  lina.h - v0.17.0
+//  lina.h - v0.18.0
 //
 //  Public domain linear algebra header, wrapping sgorsten/linalg.h
 //  <http://unlicense.org/>
@@ -553,7 +553,7 @@ mat<T,4,4> perspective_fov_matrix(
   T n,
   T f,
   fwd_axis a = neg_z,
-  z_range z = neg_one_to_one
+  z_range z = zero_to_one
 ) {
   return frustum_tan_fov_matrix(
     std::tan(angleLeft), std::tan(angleRight), std::tan(angleDown), std::tan(angleUp), n, f, a, z
@@ -567,12 +567,9 @@ constexpr mat<T, 4, 4> rigidbody_inverse(const mat<T, 4, 4>& a) {
     {a[1][0], a[1][1], a[1][2]},
     {a[2][0], a[2][1], a[2][2]}
   });
-  auto inv_t = - mul(rt, vec<T, 3>{ a[0][3], a[1][3], a[2][3] });
+  auto inv_t = -mul(rt, vec<T, 3>{ a[3][0], a[3][1], a[3][2] });
   return mat<T, 4, 4>{
-    {rt[0][0], rt[0][1], rt[0][2], inv_t[0]},
-    {rt[1][0], rt[1][1], rt[1][2], inv_t[1]},
-    {rt[2][0], rt[2][1], rt[2][2], inv_t[2]},
-    {0.0, 0.0, 0.0, 1.0}
+    {rt[0], T(0)}, {rt[1], T(0)}, {rt[2], T(0)}, {inv_t, T(1)}
   };
 }
 
